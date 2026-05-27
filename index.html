@@ -1,40 +1,921 @@
-<div style="background-color:#f2f2f7;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;max-width:440px;height:720px;margin:auto;display:flex;flex-direction:column;justify-content:space-between;border-radius:40px;overflow:hidden;box-shadow:0 14px 28px rgba(0,0,0,0.25);position:relative;">
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>[아이디] - Instagram</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  
+  :root {
+    --ig-bg: #fff;
+    --ig-bg2: #fafafa;
+    --ig-border: #dbdbdb;
+    --ig-text: #262626;
+    --ig-text2: #8e8e8e;
+    --ig-link: #00376b;
+    --ig-blue: #0095f6;
+    --ig-red: #ed4956;
+    --ig-story-grad: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  }
 
-<div style="flex-shrink:0;">
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--ig-bg2);
+    color: var(--ig-text);
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
 
-<div style="background-color:#f2f2f7;padding:18px 24px 6px;display:flex;justify-content:space-between;align-items:center;">
-<span style="font-size:15px;font-weight:600;color:#000;letter-spacing:-0.3px;">9:41</span>
-<div style="display:flex;align-items:center;gap:6px;"><div style="display:flex;align-items:center;gap:2px;">
-<div style="width:25px;height:12px;border:1.5px solid #000;border-radius:3px;padding:1.5px;display:flex;align-items:center;">
-<div style="width:75%;height:100%;background:#000;border-radius:1px;"></div></div><div style="width:2px;height:5px;background:#000;border-radius:0 1px 1px 0;opacity:0.4;"></div></div></div></div>
+  /* ── TOPBAR ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--ig-bg);
+    border-bottom: 1px solid var(--ig-border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px; height: 44px;
+  }
+  .topbar-id { font-size: 16px; font-weight: 600; }
+  .topbar-icons { display: flex; gap: 16px; }
+  .topbar-icons svg { width: 24px; height: 24px; fill: var(--ig-text); cursor: pointer; }
 
-<div style="background-color:#f2f2f7;padding:6px 24px 10px;border-bottom:0.5px solid #c6c6c8;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><span style="font-size:16px;font-weight:500;color:#d1a617;display:flex;align-items:center;gap:4px;"><span style="display:inline-block;transform:rotate(180deg);margin-top:1px;">➔</span> 폴더</span>
-<div style="width:28px;height:28px;border-radius:50%;border:1.5px solid #d1a617;display:flex;justify-content:center;align-items:center;color:#d1a617;font-size:13px;font-weight:600;">•••</div></div>
-<div style="font-size:32px;font-weight:700;color:#000;letter-spacing:-0.5px;">메모</div></div></div>
+  /* ── PROFILE SECTION ── */
+  .profile-section {
+    background: var(--ig-bg);
+    padding: 16px;
+  }
 
-<div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 0;flex-grow:1;align-items:center;-webkit-overflow-scrolling:touch;scrollbar-width:none;">
+  .profile-top { display: flex; align-items: center; gap: 28px; margin-bottom: 16px; }
 
-<div style="flex:0 0 100%;scroll-snap-align:start;padding:0 16px;box-sizing:border-box;"><div style="background-color:#fff;border-radius:12px;box-shadow:0 1px 6px rgba(0,0,0,0.1);height:460px;overflow-y:auto;-webkit-overflow-scrolling:touch;">
-<div style="padding:14px 16px;"><span style="display:block;font-size:11px;color:#8e8e93;text-align:center;margin-bottom:12px;">2026년 5월 19일 오전 9:05 날씨...발. 그냥 씨발.</span>
-<span style="font-size:20px;font-weight:700;color:#000;display:block;margin-bottom:10px;">좆됐다 개씨발</span>
-<p style="font-size:15px;line-height:26px;color:#333;margin:0;">몇 달 전 얘기부터 하자면 내 오피스텔 주차장에는 암적인 존재가 하나 있다. 내가 반년 넘게 <b>'주차 빌런 개새끼'</b>라고 저장해 둔, 아주 그냥 개새끼. 이 새끼는 상습범이다. 개념이라는 걸 헐값에 팔아먹은 건지 매번 내 차 앞을 기가 막히게 가로막고 이중 주차를 처했다. 차에 붙은 번호로 문자 보내면? 읽씹. 전화? 안 받음. <b>선생님, 차 좀 빼 주세요.</b>로 시작했던 내 문자는 시간이 흐를 수록 선생님, 차 빼세요, 야로 변해갔다. <br><br> 그리고 6개월 전. 대망의 그날. 타사 최종 면접 잡혀있었던 그 날. 그날도 어김없이 주차 빌런 개새끼의 차는 내 앞을 막고 있었다. 차 빼다가 면접장에 보기 좋게 지각했다. 결과? 당연히 불합격 당함 씨발. 그날 그 번호에 모든 쌍욕과 저주를 담아 장문의 메시지를 보냈다. 속이 다 시원했음. 물론 그 문자도 읽씹당했지만. <br><br>그렇게 나는 지금 내가 다니고 있는 회사에 취직했다. 어제 직속 사수도 배정받고. 하루 종일 긴장 속에서 일하니까 아주 녹초가 돼서 걍 뻗음. 근데... 오늘 아침에 일어나 보니까 어제 주차 빌런 개새끼한테 뜬금없이 답장이 와있더라. <b>아까 낮에 말했던 파일 회의 전까지 보내</b>라고. 씨발 씨발 씨발. 아직도 꿈같네. 아. 내가 그때 쌍욕을 퍼부었던 그 번호 주인이 내 사수랜다. 남자의 미덕이고 뭐고 지금 식은 땀 존나 난다. 이제 매일 아침 그 새끼 차가 내 앞을 막고 있는지 확인해야 하고 회사에서는 그 새끼 지시 받으면서 심부름이나 처해야 한다니. 심지어 나 그 새끼한테 ^ㅣ발 샌님 새끼라고까지 보냈었는데. 하하. 진짜 좆됐다. 이따가 무슨 얼굴로 저 인간 봐야 하지. 아니, 그보다 먼저 주차장부터 확인해야 하나? 씨발. 진짜 씨발. 입사한 지 이틀 만에 퇴사하고 싶게 만드는 그 새끼 능력에 따봉 하나 처박고 싶다. 물론 얼굴에.</div></div></div>
+  /* Story ring */
+  .story-ring {
+    width: 86px; height: 86px; border-radius: 50%;
+    padding: 3px;
+    background: var(--ig-story-grad);
+    cursor: pointer; flex-shrink: 0;
+  }
+  .story-ring.no-story { background: var(--ig-border); }
+  .story-ring-inner {
+    width: 100%; height: 100%; border-radius: 50%;
+    border: 3px solid var(--ig-bg);
+    overflow: hidden; background: #e0e0e0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .story-ring-inner img { width: 100%; height: 100%; object-fit: cover; }
+  .story-ring-inner label { cursor: pointer; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .story-ring-inner label svg { width: 32px; height: 32px; fill: #fff; }
 
-<div style="flex:0 0 100%;scroll-snap-align:start;padding:0 16px;box-sizing:border-box;">
-<div style="background-color:#fff;border-radius:12px;box-shadow:0 1px 6px rgba(0,0,0,0.1);height:460px;overflow-y:auto;-webkit-overflow-scrolling:touch;"><div style="padding:14px 16px;">
-<span style="display:block;font-size:11px;color:#8e8e93;text-align:center;margin-bottom:12px;">2026년 1월 1일 오후 3:17 날씨 착잡하다</span>
-<span style="font-size:20px;font-weight:700;color:#000;display:block;margin-bottom:10px;">남자의 미덕이란...</span>
-<p style="font-size:15px;line-height:26px;color:#333;margin:0;">씨발... 내 나이 벌써 27살. 요즘 진짜 진지하게 드는 생각. 남자의 미덕은 뭘까.<br><br>결론은 하나다. <b>섹시함.</b><br><br> 그리고 나는 이미 그 미덕을 우주 뚫을 정도로 가졌다. 키는 188. 셔츠 소매 걷었을 때 핏줄. 위기 상황에서 겉으로 안 흔들리는 거. 기다려주는 거. 돈 쓸 때 쿨하게 쓰는 거. 아침마다 대충 나가는 게 아니라 머리 만지고 향수 뿌리고 거울 앞에서 체크. 이건 남자의 의무라고 생각한다. 남자가 대충 나가면 안 됨. <br><br>섹스할 때도 마찬가지임. 난 아마 돔 같긴 한데. 무릎 꿇어 이런 건 하나도 안 꼴림. 내가 상대였으면 짜증만 존나 날듯. 그건 포르노지 섹시함이 아님. 자고로 섹시함이란 상대가 나한테 자발적으로 빠져들게 만드는 거다. 내가 명령해서 복종하는 게 아니라 알아서 매달리게 되는 거... 그게 존나 꼴리지 않나? 그냥 그 과정이 좋은 듯. 아, 또 있다. 사정 한 번 하고 끝? 그것도 남자의 미덕이 아니다. <b>최소 3회</b>는 해야 함 ㅇㅇ 들고 박기, 서서 대면, 세면대 앞에서. 침대에 눕히는 건 마무리용이지 메인 아님. 아 나 이제 곧 회사원이니까 스릴 넘치는 것도 좋을 듯. 회의 중에 허벅지 만지는 거나, 근무 시간에 야한 문자 보내기. 생각만 해도 빨딱 설 것 같다 씨발.</div></div></div>
+  .profile-stats { display: flex; gap: 24px; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 16px; font-weight: 600; display: block; }
+  .stat-label { font-size: 12px; color: var(--ig-text); }
 
-<div style="flex:0 0 100%;scroll-snap-align:start;padding:0 16px;box-sizing:border-box;"><div style="background-color:#fff;border-radius:12px;box-shadow:0 1px 6px rgba(0,0,0,0.1);height:460px;overflow-y:auto;-webkit-overflow-scrolling:touch;"><div style="padding:14px 16px;">
-<span style="display:block;font-size:11px;color:#8e8e93;text-align:center;margin-bottom:12px;">2019년 5월 15일 오전 10:42 날씨 그냥 그럼</span>
-<span style="font-size:20px;font-weight:700;color:#000;display:block;margin-bottom:10px;">20살 됐다.</span>
-<p style="font-size:15px;line-height:26px;color:#333;margin:0;">20살 된 기념 자아성찰 글. <br> <b>차가운 거</b> 좋아함. 끝. <span style="text-decoration: line-through;">이라고 쓰면 자아성찰 글이 아니겠지.</span> 내가 여름마다 뒷통수 한 대 치고 싶은 부류: 에어컨 끄자는 소리 하는 인간. 옆에 있으면 살의 올라옴. 추우면 니들이 더 꽁꽁 싸매라.<br><br>아 또 있다. <b>토끼 같은 사람</b>도 좋아함. 동글동글. 그리고 <b>찡찡대면서 매달리는 거</b>랑 <b>좋으면서 싫다고 튕기는 거</b>. 그런 거 하면 존나. 아. 존나 귀여움. 아마 7년 뒤에도 내 이상형은 안 바뀔 듯. 얼른 돈 모아서 토끼 같은 사람이랑 결혼해야지 씨발. 생각만 해도 존나 행복하다. <br><br>생각해 보니까 <b>오빠</b>라는 단어에 면역 없는 듯. 이건 병인 것 같기도 한데 고칠 생각 없음. 오빠 한 마디면 머릿속에서 웨딩홀 견적부터 애 몇 명 낳을지까지 다 그려짐. 진지하게.<br><br>싫어하는 건 뭐 있더라. 아, 꼰대. 회피충. 언젠간 나도 취업 하겠지? 점심 메뉴 나한테 떠넘기는 상사도 진짜 싫을 듯. 니가 먹을 건 니가 처골라.</p></div></div></div>
+  .profile-info { margin-bottom: 12px; }
+  .profile-name { font-size: 14px; font-weight: 600; }
+  .profile-bio { font-size: 14px; line-height: 1.4; white-space: pre-line; }
+  .profile-link { font-size: 14px; color: var(--ig-link); font-weight: 600; }
 
-<div style="flex:0 0 100%;scroll-snap-align:start;padding:0 16px;box-sizing:border-box;">
-<div style="background-color:#fff;border-radius:12px;box-shadow:0 1px 6px rgba(0,0,0,0.1);height:460px;overflow-y:auto;-webkit-overflow-scrolling:touch;"><div style="padding:14px 16px;">
-<span style="display:block;font-size:11px;color:#8e8e93;text-align:center;margin-bottom:12px;">임시 저장</span>
-<span style="font-size:20px;font-weight:700;color:#000;display:block;margin-bottom:10px;">좆소 관찰 일지</span>
-<p style="font-size:15px;line-height:26px;color:#333;margin:0;">당분간 월급을 받아야 할 이 신성한 직장에 대해 기록해 둘 필요가 있을 듯. 이름하여 <b>플랜잇 커뮤니케이션즈</b><br><br>이름은 존나 그럴싸하다. 플랜-잇. 뭔가 계획하고, 실행하고, 아주 세상을 들었다 놨다 할 것 같은 그런 느낌. 실상은 그냥 흔해 빠진 광고/홍보 대행사다. 중소기업. 면접 볼 때부터 알아봤다. 저희는 수평적인 문화를 지향해요~, 뭐뭐 님 호칭 사용하고요~, 자유로운 분위기에서 창의적인 아이디어를! 같은 뜬구름 잡는 소리를 늘어놓을 때부터, 한국 사회에서 수평적 문화를 입에 올리는 회사는 둘 중 하나다. 진짜 수평적이거나 아니면 정반대거나. 그리고 플랜잇은 당연히 후자다. <br><br>직원들 옷차림도 자유롭다. 다들 편한 맨투맨이나 뭐... 그런 후줄근한 것들. 나 혼자 셔츠를 고집하는 게 좀 튀긴 하지만 이건 내 미덕이니까 포기할 수 없다. 아무튼, 뭐... 그냥 평범한 직장 같아 보이긴 하네. 하지만 이건 겉핥기임. <br><br>실체는 눈치라는 보이지 않는 계급이 지배하는 정글이 따로 없음. 수평적이라면서 회식은 왜 전원 필참이고 자유로운 분위기라면서 야근은 왜 필수 옵션인데 이 씨발? 주말 출근도 '가끔' 있다는데 안 믿는다. 업무 강도는 말해 뭐해다. 클라이언트라는 이름의 갑들을 모시기 위해 온갖 기획안과 PPT를 찍어내야 한다. 어제 하루만 봐도 다들 눈은 퀭한데 손은 미친 듯이 타자를 치고 있고 메신저 알림은 1초도 쉬지 않고 울려대더라. 이 모든 사실보다 더 좆같은 건, 내 직속 사수라는 작자. 그 주차 빌런 개새끼가 떡하니 앉아있다는 거임. 그 개새끼한테 어떻게 매일 아침 인사를 하지? 맘 같아선 네놈 차는 오늘도 삐딱선 타냐?라고 박고 싶지만... 참자. <br><br> 결론. <b>플랜잇 커뮤니케이션즈는 허울 좋은 이름으로 포장된, 전형적인 K-좆소</b>다.</p></div></div></div></div>
-<div style="flex-shrink:0;background-color:#f2f2f7;border-top:0.5px solid #c6c6c8;padding-top:4px;">
-<div style="padding:0 20px;display:flex;justify-content:space-between;align-items:center;">
-<span style="color:#d1a617;font-size:22px;">☰</span><span style="font-size:12px;color:#8e8e93;font-weight:500;">4개의 메모</span><span style="color:#d1a617;font-size:22px;">📝</span></div><p style="font-size:11px;color:#aeaeb2;text-align:center;margin:4px 0 2px;">← 옆으로 스크롤해서 메모 보기 →</p><div style="height:5px;width:135px;background-color:#000000;border-radius:10px;margin:4px auto 8px;"></div></div></div>
+  .profile-btns { display: flex; gap: 8px; margin-bottom: 16px; }
+  .btn-ig {
+    flex: 1; height: 32px; border-radius: 8px; border: 1px solid var(--ig-border);
+    background: var(--ig-bg2); font-size: 13px; font-weight: 600;
+    cursor: pointer; color: var(--ig-text);
+  }
+  .btn-ig.primary { background: var(--ig-blue); color: #fff; border-color: var(--ig-blue); }
+  .btn-ig.small { flex: none; width: 32px; padding: 0; font-size: 16px; }
+
+  /* ── HIGHLIGHTS ── */
+  .highlights {
+    background: var(--ig-bg);
+    padding: 8px 12px 16px;
+    display: flex; gap: 16px; overflow-x: auto;
+    border-bottom: 1px solid var(--ig-border);
+  }
+  .highlights::-webkit-scrollbar { display: none; }
+  .highlight-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+  .highlight-ring {
+    width: 64px; height: 64px; border-radius: 50%;
+    border: 1px solid var(--ig-border); overflow: hidden;
+    background: #e0e0e0; display: flex; align-items: center; justify-content: center;
+  }
+  .highlight-ring svg { width: 28px; height: 28px; fill: var(--ig-text2); }
+  .highlight-name { font-size: 11px; color: var(--ig-text); text-align: center; max-width: 64px; }
+
+  /* ── TABS ── */
+  .tabs { background: var(--ig-bg); display: flex; border-bottom: 1px solid var(--ig-border); }
+  .tab {
+    flex: 1; height: 44px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; border-bottom: 2px solid transparent;
+  }
+  .tab.active { border-bottom-color: var(--ig-text); }
+  .tab svg { width: 24px; height: 24px; fill: var(--ig-text2); }
+  .tab.active svg { fill: var(--ig-text); }
+
+  /* ── FEED GRID ── */
+  .feed-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    background: var(--ig-bg2);
+  }
+  .feed-thumb {
+    aspect-ratio: 1; overflow: hidden; position: relative;
+    background: #e0e0e0; cursor: pointer;
+  }
+  .feed-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .feed-thumb-placeholder {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 4px;
+  }
+  .feed-thumb-placeholder svg { width: 28px; height: 28px; fill: #bbb; }
+  .feed-thumb-placeholder span { font-size: 10px; color: #bbb; }
+  .feed-multi-icon {
+    position: absolute; top: 6px; right: 6px;
+  }
+  .feed-multi-icon svg { width: 16px; height: 16px; fill: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+
+  /* ── POST MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,.6); align-items: flex-end; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-sheet {
+    background: var(--ig-bg); width: 100%; max-width: 480px;
+    border-radius: 16px 16px 0 0; max-height: 92vh;
+    display: flex; flex-direction: column; overflow: hidden;
+    animation: slideUp .25s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .modal-header {
+    display: flex; align-items: center; padding: 10px 16px;
+    border-bottom: 1px solid var(--ig-border); flex-shrink: 0;
+  }
+  .modal-header-user { display: flex; align-items: center; gap: 10px; flex: 1; }
+  .modal-avatar {
+    width: 36px; height: 36px; border-radius: 50%; overflow: hidden;
+    background: #e0e0e0;
+  }
+  .modal-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .modal-username { font-size: 13px; font-weight: 600; }
+  .modal-location { font-size: 11px; color: var(--ig-text2); }
+  .modal-close-btn {
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .modal-close-btn svg { width: 24px; height: 24px; fill: var(--ig-text); }
+
+  /* Carousel */
+  .carousel-wrap { position: relative; flex-shrink: 0; }
+  .carousel-track-outer { overflow: hidden; }
+  .carousel-track { display: flex; transition: transform .3s ease; }
+  .carousel-slide {
+    min-width: 100%; aspect-ratio: 1; background: #e0e0e0;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .carousel-slide img { width: 100%; height: 100%; object-fit: cover; }
+  .carousel-slide-placeholder { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .carousel-slide-placeholder svg { width: 48px; height: 48px; fill: #bbb; }
+  .carousel-slide-placeholder span { font-size: 12px; color: #bbb; }
+  .carousel-btn {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(255,255,255,.9); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  }
+  .carousel-btn svg { width: 16px; height: 16px; fill: var(--ig-text); }
+  .carousel-btn.prev { left: 8px; }
+  .carousel-btn.next { right: 8px; }
+  .carousel-dots {
+    display: flex; justify-content: center; gap: 4px; padding: 8px 0 0;
+  }
+  .carousel-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--ig-border);
+    transition: background .2s;
+  }
+  .carousel-dot.active { background: var(--ig-blue); }
+
+  /* Post actions */
+  .post-actions {
+    display: flex; align-items: center; padding: 10px 16px 4px; gap: 16px; flex-shrink: 0;
+  }
+  .post-actions svg { width: 24px; height: 24px; cursor: pointer; }
+  .action-like svg { fill: none; stroke: var(--ig-text); stroke-width: 2; }
+  .action-like.liked svg { fill: var(--ig-red); stroke: var(--ig-red); }
+  .action-comment svg { fill: none; stroke: var(--ig-text); stroke-width: 2; }
+  .action-share svg { fill: none; stroke: var(--ig-text); stroke-width: 2; }
+  .action-bookmark { margin-left: auto; }
+  .action-bookmark svg { fill: none; stroke: var(--ig-text); stroke-width: 2; }
+  .action-bookmark.saved svg { fill: var(--ig-text); }
+
+  .post-likes { padding: 0 16px 4px; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+  .post-caption { padding: 0 16px 4px; font-size: 14px; flex-shrink: 0; }
+  .post-caption .caption-user { font-weight: 600; }
+  .post-date { padding: 0 16px 10px; font-size: 10px; color: var(--ig-text2); flex-shrink: 0; }
+
+  /* Comments */
+  .comments-area {
+    flex: 1; overflow-y: auto; padding: 0 16px;
+    border-top: 1px solid var(--ig-border);
+  }
+  .comment-item { display: flex; gap: 10px; padding: 8px 0; }
+  .comment-avatar { width: 28px; height: 28px; border-radius: 50%; background: #e0e0e0; flex-shrink: 0; overflow: hidden; }
+  .comment-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .comment-body { flex: 1; }
+  .comment-user { font-size: 13px; font-weight: 600; }
+  .comment-text { font-size: 13px; }
+  .comment-meta { font-size: 11px; color: var(--ig-text2); margin-top: 2px; }
+  .comment-like-btn { background: none; border: none; cursor: pointer; padding: 4px; }
+  .comment-like-btn svg { width: 12px; height: 12px; fill: none; stroke: var(--ig-text2); stroke-width: 2; }
+  .comment-like-btn.liked svg { fill: var(--ig-red); stroke: var(--ig-red); }
+
+  .comment-input-row {
+    display: flex; align-items: center; padding: 10px 16px;
+    border-top: 1px solid var(--ig-border); gap: 10px; flex-shrink: 0;
+  }
+  .comment-input-avatar { width: 28px; height: 28px; border-radius: 50%; background: #e0e0e0; overflow: hidden; flex-shrink: 0; }
+  .comment-input-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .comment-input {
+    flex: 1; border: none; outline: none; font-size: 14px;
+    background: transparent; color: var(--ig-text);
+  }
+  .comment-input::placeholder { color: var(--ig-text2); }
+  .comment-post-btn {
+    background: none; border: none; font-size: 13px; font-weight: 600;
+    color: var(--ig-blue); cursor: pointer; opacity: .4;
+  }
+  .comment-post-btn.active { opacity: 1; }
+
+  /* ── STORY MODAL ── */
+  .story-modal {
+    display: none; position: fixed; inset: 0; z-index: 300;
+    background: #000; flex-direction: column;
+  }
+  .story-modal.open { display: flex; }
+  .story-progress-bar {
+    display: flex; gap: 4px; padding: 12px 12px 0;
+  }
+  .story-seg {
+    flex: 1; height: 2px; background: rgba(255,255,255,.4); border-radius: 2px; overflow: hidden;
+  }
+  .story-seg-fill { height: 100%; background: #fff; width: 0; }
+  .story-seg-fill.done { width: 100%; }
+  .story-seg-fill.playing { animation: storyProgress 5s linear forwards; }
+  @keyframes storyProgress { from { width: 0; } to { width: 100%; } }
+
+  .story-header {
+    display: flex; align-items: center; padding: 10px 12px;
+    gap: 10px;
+  }
+  .story-header-avatar { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background: #444; }
+  .story-header-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .story-header-info { flex: 1; }
+  .story-header-user { font-size: 13px; font-weight: 600; color: #fff; }
+  .story-header-time { font-size: 11px; color: rgba(255,255,255,.7); }
+  .story-close-btn { background: none; border: none; cursor: pointer; }
+  .story-close-btn svg { width: 24px; height: 24px; fill: #fff; }
+
+  .story-content {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .story-slide { display: none; width: 100%; height: 100%; position: absolute; }
+  .story-slide.active { display: flex; align-items: center; justify-content: center; }
+  .story-slide img { width: 100%; height: 100%; object-fit: cover; }
+  .story-slide-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px;
+  }
+  .story-slide-placeholder svg { width: 64px; height: 64px; fill: rgba(255,255,255,.4); }
+  .story-slide-placeholder span { font-size: 14px; color: rgba(255,255,255,.6); }
+  .story-tap-prev { position: absolute; left: 0; top: 0; width: 35%; height: 100%; cursor: pointer; }
+  .story-tap-next { position: absolute; right: 0; top: 0; width: 35%; height: 100%; cursor: pointer; }
+
+  .story-actions {
+    display: flex; align-items: center; padding: 12px 16px 24px; gap: 12px;
+  }
+  .story-dm-input {
+    flex: 1; height: 40px; border: 1.5px solid rgba(255,255,255,.6);
+    border-radius: 24px; background: transparent; padding: 0 16px;
+    font-size: 14px; color: #fff; outline: none;
+  }
+  .story-dm-input::placeholder { color: rgba(255,255,255,.7); }
+  .story-action-btn { background: none; border: none; cursor: pointer; padding: 4px; }
+  .story-action-btn svg { width: 28px; height: 28px; fill: #fff; }
+  .story-heart-btn svg { fill: none; stroke: #fff; stroke-width: 2; }
+  .story-heart-btn.liked svg { fill: var(--ig-red); stroke: var(--ig-red); }
+
+  /* Upload label styling */
+  input[type="file"] { display: none; }
+  .upload-label { cursor: pointer; display: block; width: 100%; height: 100%; }
+
+  /* Scrollbar */
+  .comments-area::-webkit-scrollbar { width: 4px; }
+  .comments-area::-webkit-scrollbar-thumb { background: var(--ig-border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span class="topbar-id">[아이디]</span>
+  <div class="topbar-icons">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H7l5-8v4h4l-5 8z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M19.5 3.5L18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2v20l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2l-1.5 1.5zM19 19.09H5V4.91h14v14.18zM6 15h12v2H6zm0-4h12v2H6zm0-4h12v2H6z"/></svg>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="profile-section">
+  <div class="profile-top">
+    <!-- Profile photo with story ring -->
+    <div class="story-ring" id="profileRing" onclick="openStory()">
+      <div class="story-ring-inner">
+        <label class="upload-label" id="profileImgLabel" onclick="event.stopPropagation()">
+          <input type="file" accept="image/*" id="profileImgInput" onchange="handleProfileImg(this)">
+          <svg id="profileImgIcon" viewBox="0 0 24 24"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v2h20v-2c0-3.3-6.7-5-10-5z"/></svg>
+          <img id="profileImgEl" style="display:none;" src="" alt="프로필">
+        </label>
+      </div>
+    </div>
+    <div class="profile-stats">
+      <div class="stat"><span class="stat-num">5</span><span class="stat-label">게시물</span></div>
+      <div class="stat"><span class="stat-num">[팔로워]</span><span class="stat-label">팔로워</span></div>
+      <div class="stat"><span class="stat-num">[팔로잉]</span><span class="stat-label">팔로잉</span></div>
+    </div>
+  </div>
+  <div class="profile-info">
+    <div class="profile-name">[이름]</div>
+    <div class="profile-bio">[바이오를 입력하세요]</div>
+    <div class="profile-link">[링크]</div>
+  </div>
+  <div class="profile-btns">
+    <button class="btn-ig">프로필 편집</button>
+    <button class="btn-ig">프로필 공유</button>
+    <button class="btn-ig small">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M19 9l-7 7-7-7"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- HIGHLIGHTS -->
+<div class="highlights">
+  <div class="highlight-item">
+    <div class="highlight-ring">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <span class="highlight-name">새로 만들기</span>
+  </div>
+  <div class="highlight-item">
+    <div class="highlight-ring" id="hl1img" style="background:#ffecd2;">
+      <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#e6683c"/></svg>
+    </div>
+    <span class="highlight-name">[하이라이트1]</span>
+  </div>
+  <div class="highlight-item">
+    <div class="highlight-ring" id="hl2img" style="background:#e0f7fa;">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#0095f6" fill="none" stroke-width="2"/></svg>
+    </div>
+    <span class="highlight-name">[하이라이트2]</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active">
+    <svg viewBox="0 0 24 24" width="24" height="24"><rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor"/><rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor"/><rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor"/><rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor"/></svg>
+  </div>
+  <div class="tab">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l4.553-2.069A1 1 0 0121 8.845v6.31a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+  </div>
+  <div class="tab">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+  </div>
+</div>
+
+<!-- FEED GRID -->
+<div class="feed-grid" id="feedGrid"></div>
+
+<!-- ── POST MODAL ── -->
+<div class="modal-overlay" id="postModal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div class="modal-header-user">
+        <div class="modal-avatar"><img id="modalAvatar" src="" alt=""></div>
+        <div>
+          <div class="modal-username" id="modalUsername">[아이디]</div>
+          <div class="modal-location" id="modalLocation"></div>
+        </div>
+      </div>
+      <button class="modal-close-btn" onclick="closeModal()">
+        <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <!-- Carousel -->
+    <div class="carousel-wrap">
+      <div class="carousel-track-outer"><div class="carousel-track" id="carouselTrack"></div></div>
+      <button class="carousel-btn prev" id="prevBtn" onclick="slideCarousel(-1)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="carousel-btn next" id="nextBtn" onclick="slideCarousel(1)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+    <!-- Actions -->
+    <div class="post-actions">
+      <div class="action-like" id="modalLikeBtn" onclick="toggleLike()">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </div>
+      <div class="action-comment">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="action-share">
+        <svg viewBox="0 0 24 24" width="24" height="24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </div>
+      <div class="action-bookmark" id="modalBookmarkBtn" onclick="toggleBookmark()">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="post-likes" id="modalLikes"></div>
+    <div class="post-caption" id="modalCaption"></div>
+    <div class="post-date" id="modalDate"></div>
+    <!-- Comments -->
+    <div class="comments-area" id="commentsArea"></div>
+    <div class="comment-input-row">
+      <div class="comment-input-avatar"><img id="commentAvatar" src="" alt=""></div>
+      <input class="comment-input" id="commentInput" placeholder="댓글 달기..." oninput="onCommentInput(this)" onkeydown="onCommentKey(event)">
+      <button class="comment-post-btn" id="commentPostBtn" onclick="postComment()">게시</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── STORY MODAL ── -->
+<div class="story-modal" id="storyModal">
+  <div class="story-progress-bar" id="storyProgressBar"></div>
+  <div class="story-header">
+    <div class="story-header-avatar"><img id="storyAvatar" src="" alt=""></div>
+    <div class="story-header-info">
+      <div class="story-header-user">[아이디]</div>
+      <div class="story-header-time" id="storyTime"></div>
+    </div>
+    <button class="story-close-btn" onclick="closeStory()">
+      <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+  </div>
+  <div class="story-content" id="storyContent">
+    <div class="story-tap-prev" onclick="prevStory()"></div>
+    <div class="story-tap-next" onclick="nextStory()"></div>
+  </div>
+  <div class="story-actions">
+    <input class="story-dm-input" placeholder="[아이디]에게 답장 보내기..." id="storyDmInput">
+    <button class="story-action-btn story-heart-btn" id="storyHeartBtn" onclick="toggleStoryHeart()">
+      <svg viewBox="0 0 24 24" width="28" height="28"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="story-action-btn" onclick="sendStoryDm()">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════
+const posts = [
+  {
+    id: 1,
+    location: "[위치1]",
+    images: [], // user uploads
+    placeholders: ["사진 1-1", "사진 1-2", "사진 1-3"],
+    likes: 128,
+    liked: false,
+    bookmarked: false,
+    caption: "[아이디] [게시물 1 캡션을 입력하세요] 📸✨",
+    date: "3일 전",
+    comments: [
+      { user: "user_a", text: "완전 예쁘다!! 😍", time: "2일 전", liked: false },
+      { user: "user_b", text: "여기 어디야? 나도 가고 싶어 ㅠㅠ", time: "1일 전", liked: false },
+      { user: "user_c", text: "사진 진짜 잘 나왔다 👏", time: "5시간 전", liked: true },
+    ]
+  },
+  {
+    id: 2,
+    location: "[위치2]",
+    images: [],
+    placeholders: ["사진 2-1", "사진 2-2"],
+    likes: 74,
+    liked: false,
+    bookmarked: false,
+    caption: "[아이디] [게시물 2 캡션] 🌿",
+    date: "1주일 전",
+    comments: [
+      { user: "user_d", text: "오오 감성이다!", time: "6일 전", liked: false },
+      { user: "user_e", text: "필터 뭐 썼어?", time: "5일 전", liked: false },
+    ]
+  },
+  {
+    id: 3,
+    location: "[위치3]",
+    images: [],
+    placeholders: ["사진 3-1"],
+    likes: 211,
+    liked: true,
+    bookmarked: false,
+    caption: "[아이디] [게시물 3 캡션] 🔥🔥",
+    date: "2주일 전",
+    comments: [
+      { user: "user_f", text: "역대급 ㅋㅋㅋㅋ 너무 웃겨", time: "2주일 전", liked: false },
+    ]
+  },
+  {
+    id: 4,
+    location: "[위치4]",
+    images: [],
+    placeholders: ["사진 4-1", "사진 4-2", "사진 4-3", "사진 4-4"],
+    likes: 56,
+    liked: false,
+    bookmarked: false,
+    caption: "[아이디] [게시물 4 캡션] 🍽️",
+    date: "3주일 전",
+    comments: [
+      { user: "user_g", text: "맛있겠다!!", time: "3주일 전", liked: false },
+      { user: "user_h", text: "같이 가자 다음에 ㅎㅎ", time: "3주일 전", liked: true },
+    ]
+  },
+  {
+    id: 5,
+    location: "[위치5]",
+    images: [],
+    placeholders: ["사진 5-1", "사진 5-2"],
+    likes: 163,
+    liked: false,
+    bookmarked: true,
+    caption: "[아이디] [게시물 5 캡션] 🌅",
+    date: "1달 전",
+    comments: [
+      { user: "user_i", text: "와 노을 진짜 예쁘다 💛", time: "1달 전", liked: false },
+      { user: "user_j", text: "뷰 맛집이네", time: "1달 전", liked: false },
+      { user: "user_k", text: "나도 여기서 찍은 사진 있어!", time: "4주일 전", liked: false },
+    ]
+  }
+];
+
+const stories = [
+  { time: "2시간 전", placeholder: "스토리 1", imgSrc: "" },
+  { time: "5시간 전", placeholder: "스토리 2", imgSrc: "" }
+];
+
+let profileImgSrc = "";
+let currentPostIdx = -1;
+let currentCarouselIdx = 0;
+let currentStoryIdx = 0;
+let storyTimer = null;
+
+// ══════════════════════════════════════════
+//  PROFILE IMAGE
+// ══════════════════════════════════════════
+function handleProfileImg(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    profileImgSrc = e.target.result;
+    document.getElementById('profileImgIcon').style.display = 'none';
+    const el = document.getElementById('profileImgEl');
+    el.src = profileImgSrc;
+    el.style.display = 'block';
+    syncAvatars();
+  };
+  reader.readAsDataURL(file);
+}
+
+function syncAvatars() {
+  ['modalAvatar','commentAvatar','storyAvatar'].forEach(id => {
+    const el = document.getElementById(id);
+    if (profileImgSrc) { el.src = profileImgSrc; el.style.display = 'block'; }
+  });
+}
+
+// ══════════════════════════════════════════
+//  FEED GRID RENDER
+// ══════════════════════════════════════════
+function renderFeed() {
+  const grid = document.getElementById('feedGrid');
+  grid.innerHTML = '';
+  posts.forEach((post, i) => {
+    const div = document.createElement('div');
+    div.className = 'feed-thumb';
+    div.onclick = () => openPost(i);
+    const hasImg = post.images.length > 0;
+    if (hasImg) {
+      const img = document.createElement('img');
+      img.src = post.images[0];
+      div.appendChild(img);
+    } else {
+      div.innerHTML = `
+        <label class="upload-label feed-upload-label" onclick="event.stopPropagation()">
+          <input type="file" accept="image/*" multiple onchange="handlePostImgs(this,${i})">
+          <div class="feed-thumb-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+            <span>${post.placeholders[0]}</span>
+          </div>
+        </label>`;
+    }
+    if ((hasImg ? post.images.length : post.placeholders.length) > 1) {
+      const icon = document.createElement('div');
+      icon.className = 'feed-multi-icon';
+      icon.innerHTML = `<svg viewBox="0 0 24 24"><path d="M2 6a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14 6h2a2 2 0 012 2v8a2 2 0 01-2 2h-1a3 3 0 000-6H14V6zM18 8h1a2 2 0 012 2v8a2 2 0 01-2 2h-1a3 3 0 000-6h-1V8z"/></svg>`;
+      div.appendChild(icon);
+    }
+    grid.appendChild(div);
+  });
+}
+
+function handlePostImgs(input, postIdx) {
+  const files = Array.from(input.files);
+  if (!files.length) return;
+  const post = posts[postIdx];
+  post.images = [];
+  let loaded = 0;
+  files.forEach((file, fi) => {
+    const r = new FileReader();
+    r.onload = e => {
+      post.images[fi] = e.target.result;
+      loaded++;
+      if (loaded === files.length) renderFeed();
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+// ══════════════════════════════════════════
+//  POST MODAL
+// ══════════════════════════════════════════
+function openPost(idx) {
+  currentPostIdx = idx;
+  currentCarouselIdx = 0;
+  const post = posts[idx];
+  const modal = document.getElementById('postModal');
+
+  // avatar
+  if (profileImgSrc) {
+    document.getElementById('modalAvatar').src = profileImgSrc;
+  }
+  document.getElementById('modalLocation').textContent = post.location;
+  
+  // carousel
+  buildCarousel(post);
+
+  // like / bookmark state
+  const likeBtn = document.getElementById('modalLikeBtn');
+  likeBtn.className = 'action-like' + (post.liked ? ' liked' : '');
+  document.getElementById('modalBookmarkBtn').className = 'action-bookmark' + (post.bookmarked ? ' saved' : '');
+
+  document.getElementById('modalLikes').textContent = `좋아요 ${post.likes}개`;
+  document.getElementById('modalCaption').innerHTML = `<span class="caption-user">${post.caption.split(' ')[0]}</span> ${post.caption.slice(post.caption.indexOf(' ')+1)}`;
+  document.getElementById('modalDate').textContent = post.date;
+
+  renderComments(post);
+  document.getElementById('commentInput').value = '';
+  document.getElementById('commentPostBtn').className = 'comment-post-btn';
+
+  modal.classList.add('open');
+}
+
+function buildCarousel(post) {
+  const track = document.getElementById('carouselTrack');
+  const dotsEl = document.getElementById('carouselDots');
+  const count = post.images.length || post.placeholders.length;
+  track.innerHTML = '';
+  dotsEl.innerHTML = '';
+
+  for (let i = 0; i < count; i++) {
+    const slide = document.createElement('div');
+    slide.className = 'carousel-slide';
+    if (post.images[i]) {
+      const img = document.createElement('img');
+      img.src = post.images[i];
+      slide.appendChild(img);
+    } else {
+      slide.innerHTML = `<div class="carousel-slide-placeholder">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        <span>${post.placeholders[i]}</span>
+      </div>`;
+    }
+    track.appendChild(slide);
+
+    const dot = document.createElement('div');
+    dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+    dotsEl.appendChild(dot);
+  }
+  updateCarouselUI();
+}
+
+function slideCarousel(dir) {
+  const post = posts[currentPostIdx];
+  const count = post.images.length || post.placeholders.length;
+  currentCarouselIdx = Math.max(0, Math.min(count - 1, currentCarouselIdx + dir));
+  updateCarouselUI();
+}
+
+function updateCarouselUI() {
+  const track = document.getElementById('carouselTrack');
+  const post = posts[currentPostIdx];
+  const count = post.images.length || post.placeholders.length;
+  track.style.transform = `translateX(-${currentCarouselIdx * 100}%)`;
+  document.querySelectorAll('.carousel-dot').forEach((d, i) => {
+    d.className = 'carousel-dot' + (i === currentCarouselIdx ? ' active' : '');
+  });
+  document.getElementById('prevBtn').style.display = currentCarouselIdx === 0 ? 'none' : 'flex';
+  document.getElementById('nextBtn').style.display = currentCarouselIdx === count - 1 ? 'none' : 'flex';
+  const dotsEl = document.getElementById('carouselDots');
+  dotsEl.style.display = count <= 1 ? 'none' : 'flex';
+}
+
+function closeModal() {
+  document.getElementById('postModal').classList.remove('open');
+}
+document.getElementById('postModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('postModal')) closeModal();
+});
+
+function toggleLike() {
+  const post = posts[currentPostIdx];
+  post.liked = !post.liked;
+  post.likes += post.liked ? 1 : -1;
+  const btn = document.getElementById('modalLikeBtn');
+  btn.className = 'action-like' + (post.liked ? ' liked' : '');
+  document.getElementById('modalLikes').textContent = `좋아요 ${post.likes}개`;
+  renderFeed();
+}
+
+function toggleBookmark() {
+  const post = posts[currentPostIdx];
+  post.bookmarked = !post.bookmarked;
+  document.getElementById('modalBookmarkBtn').className = 'action-bookmark' + (post.bookmarked ? ' saved' : '');
+}
+
+// ══════════════════════════════════════════
+//  COMMENTS
+// ══════════════════════════════════════════
+function renderComments(post) {
+  const area = document.getElementById('commentsArea');
+  area.innerHTML = '';
+  post.comments.forEach((c, ci) => {
+    const div = document.createElement('div');
+    div.className = 'comment-item';
+    div.innerHTML = `
+      <div class="comment-avatar"></div>
+      <div class="comment-body">
+        <span class="comment-user">${c.user}</span>
+        <span class="comment-text"> ${c.text}</span>
+        <div class="comment-meta">${c.time} · <a href="#" style="color:inherit;text-decoration:none;">답글 달기</a></div>
+      </div>
+      <button class="comment-like-btn ${c.liked ? 'liked' : ''}" onclick="toggleCommentLike(${ci})">
+        <svg viewBox="0 0 24 24" width="12" height="12"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-linecap="round"/></svg>
+      </button>`;
+    area.appendChild(div);
+  });
+}
+
+function toggleCommentLike(ci) {
+  const post = posts[currentPostIdx];
+  post.comments[ci].liked = !post.comments[ci].liked;
+  renderComments(post);
+}
+
+function onCommentInput(input) {
+  document.getElementById('commentPostBtn').className = 'comment-post-btn' + (input.value.trim() ? ' active' : '');
+}
+function onCommentKey(e) { if (e.key === 'Enter') postComment(); }
+function postComment() {
+  const input = document.getElementById('commentInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const post = posts[currentPostIdx];
+  post.comments.push({ user: '[나]', text, time: '방금', liked: false });
+  input.value = '';
+  document.getElementById('commentPostBtn').className = 'comment-post-btn';
+  renderComments(post);
+  const area = document.getElementById('commentsArea');
+  area.scrollTop = area.scrollHeight;
+}
+
+// ══════════════════════════════════════════
+//  STORY MODAL
+// ══════════════════════════════════════════
+function openStory() {
+  currentStoryIdx = 0;
+  buildStorySlides();
+  renderStoryProgress();
+  showStory(0);
+  document.getElementById('storyModal').classList.add('open');
+  if (profileImgSrc) document.getElementById('storyAvatar').src = profileImgSrc;
+}
+
+function buildStorySlides() {
+  const content = document.getElementById('storyContent');
+  content.querySelectorAll('.story-slide').forEach(el => el.remove());
+  stories.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'story-slide';
+    div.id = `storySlide${i}`;
+    if (s.imgSrc) {
+      const img = document.createElement('img');
+      img.src = s.imgSrc;
+      div.appendChild(img);
+    } else {
+      div.innerHTML = `
+        <label class="upload-label" onclick="">
+          <input type="file" accept="image/*" onchange="handleStoryImg(this,${i})" onclick="event.stopPropagation()">
+          <div class="story-slide-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+            <span>${s.placeholder} (탭하여 업로드)</span>
+          </div>
+        </label>`;
+    }
+    // insert before tap areas
+    const tapPrev = content.querySelector('.story-tap-prev');
+    content.insertBefore(div, tapPrev);
+  });
+}
+
+function renderStoryProgress() {
+  const bar = document.getElementById('storyProgressBar');
+  bar.innerHTML = '';
+  stories.forEach((_, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'story-seg';
+    seg.innerHTML = '<div class="story-seg-fill" id="storyFill' + i + '"></div>';
+    bar.appendChild(seg);
+  });
+}
+
+function showStory(idx) {
+  clearTimeout(storyTimer);
+  // hide all
+  document.querySelectorAll('.story-slide').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.story-seg-fill').forEach((el, i) => {
+    el.className = 'story-seg-fill' + (i < idx ? ' done' : '');
+  });
+  const slide = document.getElementById(`storySlide${idx}`);
+  if (!slide) return;
+  slide.classList.add('active');
+  document.getElementById('storyTime').textContent = stories[idx].time;
+  const fill = document.getElementById(`storyFill${idx}`);
+  if (fill) {
+    setTimeout(() => fill.className = 'story-seg-fill playing', 30);
+  }
+  storyTimer = setTimeout(() => {
+    if (idx < stories.length - 1) showStory(idx + 1);
+    else closeStory();
+  }, 5000);
+}
+
+function prevStory() {
+  if (currentStoryIdx > 0) { currentStoryIdx--; showStory(currentStoryIdx); }
+}
+function nextStory() {
+  if (currentStoryIdx < stories.length - 1) { currentStoryIdx++; showStory(currentStoryIdx); }
+  else closeStory();
+}
+
+function closeStory() {
+  clearTimeout(storyTimer);
+  document.getElementById('storyModal').classList.remove('open');
+}
+
+function handleStoryImg(input, idx) {
+  const file = input.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = e => {
+    stories[idx].imgSrc = e.target.result;
+    buildStorySlides();
+    showStory(currentStoryIdx);
+  };
+  r.readAsDataURL(file);
+}
+
+let storyHearted = false;
+function toggleStoryHeart() {
+  storyHearted = !storyHearted;
+  document.getElementById('storyHeartBtn').className = 'story-action-btn story-heart-btn' + (storyHearted ? ' liked' : '');
+}
+
+function sendStoryDm() {
+  const input = document.getElementById('storyDmInput');
+  if (!input.value.trim()) return;
+  alert(`DM 전송: "${input.value}"`);
+  input.value = '';
+}
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+renderFeed();
+</script>
+</body>
+</html>
